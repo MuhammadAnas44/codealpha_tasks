@@ -1,18 +1,11 @@
-# Task 2 — Phishing Awareness Training
+# Task 3 — Secure Coding Review
 
-## Objective
-Teach users how to identify phishing emails and fake websites, understand social-engineering tactics, and follow safer practices.
+Read `SECURITY_REVIEW.md` for the audit scope, six findings, risk explanations, safer alternatives, and remediation checklist.
 
-## Deliverable
-Open `index.html` in any modern browser. The page is self-contained and includes:
-- Definition and common indicators of phishing
-- A fictional suspicious-email example
-- Safe website inspection guidance
-- Practical prevention and response tips
-- Four-question interactive quiz with score feedback
+Run the offline demonstration:
 
-## Learning outcomes
-After completing the module, a learner should be able to recognize urgency, impersonation, suspicious domains, credential requests, and unexpected attachments; verify requests independently; and report suspected phishing.
+```bash
+python secure_demo.py
+```
 
-## Privacy
-The quiz runs locally in the browser. It does not collect, store, or transmit answers or personal information.
+The demo only prints examples. The vulnerable query is displayed as text and is never executed. The safer example separates SQL text from user-supplied parameters.
