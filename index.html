@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phishing Awareness Training | CodeAlpha</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#182230;background:#f4f7fb;line-height:1.55}
+body{margin:0}.wrap{max-width:900px;margin:auto;padding:24px}
+header{background:#123b66;color:white;padding:28px;border-radius:14px}
+h1{margin:0 0 8px}h2{color:#123b66;margin-top:28px}
+.card{background:white;padding:18px 20px;border-radius:12px;margin:16px 0;box-shadow:0 2px 10px #172b4d12}
+.warning{border-left:5px solid #d97706}.good{border-left:5px solid #15803d}
+button{background:#155da5;color:white;border:0;padding:11px 16px;border-radius:8px;cursor:pointer;margin-top:10px}
+button:hover{background:#0e477f}.option{display:block;background:#eef3f8;padding:10px;margin:8px 0;border-radius:8px;cursor:pointer}
+#feedback{font-weight:bold;margin-top:12px}.small{color:#526174;font-size:.93rem}
+</style>
+</head>
+<body><main class="wrap">
+<header><h1>Phishing Awareness Training</h1>
+<p>Recognize suspicious messages, fake websites, and social-engineering tricks before they cause harm.</p>
+<p class="small" style="color:#dcecff">CodeAlpha Cyber Security Internship — Task 2</p></header>
+
+<section class="card"><h2>1. What is phishing?</h2>
+<p>Phishing is a social-engineering attack in which an attacker impersonates a trusted person or organization to trick someone into revealing information, opening a harmful attachment, or visiting a fraudulent website.</p></section>
+
+<section class="card warning"><h2>2. Common warning signs</h2>
+<ul>
+<li><b>Urgency or threats:</b> “Your account will close in 10 minutes.”</li>
+<li><b>Unexpected requests:</b> asking for passwords, OTPs, payment, or personal data.</li>
+<li><b>Suspicious sender:</b> a display name looks familiar but the actual address is unusual.</li>
+<li><b>Look-alike domains:</b> misspellings, extra words, or strange domain endings.</li>
+<li><b>Unexpected attachments or links:</b> especially when the message was not expected.</li>
+<li><b>Unusual language:</b> generic greetings, odd wording, or inconsistent branding.</li>
+</ul></section>
+
+<section class="card"><h2>3. Example: suspicious email</h2>
+<p><b>Subject:</b> Immediate action required — mailbox suspended</p>
+<p>“Dear user, your mailbox will be disabled today. Open the link below and enter your password to keep access.”</p>
+<p><b>Why it is suspicious:</b> creates pressure, uses a generic greeting, asks for a password, and includes an unexpected login link.</p>
+<p class="small">This is a fictional training example. It does not contain a real link.</p></section>
+
+<section class="card"><h2>4. How to inspect a website safely</h2>
+<ul>
+<li>Check the exact spelling of the domain; do not rely on logos or page appearance.</li>
+<li>HTTPS encrypts a connection but does not prove that a website is legitimate.</li>
+<li>Do not open unexpected links. Navigate using a known bookmark or type the official address yourself.</li>
+<li>Never enter an OTP, password, or payment detail after following an unsolicited message.</li>
+<li>Use a password manager; it may not autofill on a look-alike domain.</li>
+</ul></section>
+
+<section class="card good"><h2>5. Best practices</h2>
+<ul>
+<li>Pause and verify unusual requests through a separate, trusted channel.</li>
+<li>Report suspicious messages to your organization's IT/security team.</li>
+<li>Enable multi-factor authentication (MFA), preferably phishing-resistant MFA where available.</li>
+<li>Keep browsers, operating systems, and security software updated.</li>
+<li>Use unique passwords and never share passwords or one-time codes.</li>
+<li>If you clicked a suspicious link, disconnect if instructed by your organization, report it promptly, and change affected credentials from a trusted device.</li>
+</ul></section>
+
+<section class="card"><h2>6. Knowledge check</h2>
+<p id="question"></p><div id="options"></div><div id="feedback" aria-live="polite"></div>
+<button id="next" type="button">Next question</button>
+<p class="small" id="progress"></p></section>
+
+<footer class="small">Awareness material for education. Examples are fictional; no information is collected or transmitted.</footer>
+</main>
+<script>
+const quiz=[
+ {q:"An unexpected email says your account will close unless you enter your password using its link. What should you do?",
+  a:["Click quickly to avoid losing access","Do not use the link; verify through the official site or a trusted channel","Reply with your password"],c:1,
+  e:"Correct. Urgency plus a password request is a warning sign. Verify independently using a known official route."},
+ {q:"Does the padlock/HTTPS icon guarantee that a website is genuine?",
+  a:["Yes, always","No. It protects the connection but does not prove the site is trustworthy","Only on mobile"],c:1,
+  e:"Correct. HTTPS is not proof of legitimacy. Check the exact domain and how you reached it."},
+ {q:"A colleague messages asking for your one-time passcode. What is safest?",
+  a:["Share it if the name looks familiar","Post it in the team chat","Never share it; verify the request separately and report it"],c:2,
+  e:"Correct. One-time codes should not be shared. Verify unusual requests through another channel."},
+ {q:"You clicked a suspicious link and entered your password. What should you do?",
+  a:["Ignore it","Report it immediately and change the affected password from a trusted device","Forward the link to friends"],c:1,
+  e:"Correct. Prompt reporting helps limit harm. Change the affected credential from a trusted device and follow your organization's response process."}
+];
+let index=0,score=0,answered=false;
+const q=document.getElementById("question"),opts=document.getElementById("options"),fb=document.getElementById("feedback"),next=document.getElementById("next"),prog=document.getElementById("progress");
+function render(){
+ answered=false;const item=quiz[index];q.textContent=(index+1)+". "+item.q;opts.innerHTML="";fb.textContent="";
+ item.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="option";b.type="button";b.textContent=answer;b.style.display="block";b.style.width="100%";b.style.textAlign="left";b.onclick=()=>choose(i);opts.appendChild(b)});
+ next.textContent=index===quiz.length-1?"Show result":"Next question";next.disabled=true;prog.textContent=`Question ${index+1} of ${quiz.length} | Score: ${score}`;
+}
+function choose(choice){
+ if(answered)return;answered=true;const item=quiz[index];if(choice===item.c)score++;
+ fb.textContent=(choice===item.c?"Correct. ":"Not quite. ")+item.e;next.disabled=false;prog.textContent=`Question ${index+1} of ${quiz.length} | Score: ${score}`;
+}
+next.onclick=()=>{if(!answered)return;if(index<quiz.length-1){index++;render()}else{q.textContent=`Quiz complete — you scored ${score} out of ${quiz.length}.`;opts.innerHTML="";fb.textContent=score===quiz.length?"Excellent work!":"Review the guidance above and try again.";next.textContent="Restart quiz";next.disabled=false;next.onclick=()=>{index=0;score=0;next.onclick=advance;render()}}};
+function advance(){if(!answered)return;if(index<quiz.length-1){index++;render()}else{renderResult()}}
+function renderResult(){q.textContent=`Quiz complete — you scored ${score} out of ${quiz.length}.`;opts.innerHTML="";fb.textContent="Review the guidance above and restart to practice again.";next.textContent="Restart quiz";next.disabled=false;next.onclick=()=>{index=0;score=0;next.onclick=advance;render()}}
+render();
+</script></body></html>
